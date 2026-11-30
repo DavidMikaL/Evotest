@@ -92,7 +92,7 @@ public class SpriteWork
         Cell[,] cells = currentCell.Cells;
         for(int i = 0; i < cells.GetLength(0); i++)
         {
-            float angle = currentAngle + (360 / cells.GetLength(0)) * i;
+            float angle = currentAngle + (360f / cells.GetLength(0)) * i;
             for(int j = 0; j < cells.GetLength(1); j++)
             {
                 Cell cell = cells[i,j];
@@ -100,7 +100,8 @@ public class SpriteWork
                 {
                     break;
                 }
-                Vector2 v = new Vector2((float)((currentCell.XSize/2) * Math.Sin(angle)), (float)((currentCell.YSize/2) * Math.Cos(angle)));
+                double rad = angle * Math.PI / 180;
+                Vector2 v = new Vector2((float)((currentCell.XSize/2) * Math.Sin(rad)), (float)((currentCell.YSize/2) * Math.Cos(rad)));
                 double multiplier = 1 + (((1/2 + j) * cell.XSize)/(v.magnitude));
                 //Debug.Log("vector y" + v.y);
                 int xPosition = currentX + (int)Math.Round(v.x * multiplier);
@@ -158,7 +159,8 @@ public class SpriteWork
                 {
                     break;
                 }
-                Vector2 v = new Vector2((float)((currentCell.XSize/2) * Math.Sin(angle)), (float)((currentCell.YSize/2) * Math.Cos(angle)));
+                double rad = angle * Math.PI / 180;
+                Vector2 v = new Vector2((float)((currentCell.XSize/2) * Math.Sin(rad)), (float)((currentCell.YSize/2) * Math.Cos(rad)));
                 double multiplier = 1 + (((1/2 + j) * cell.XSize)/(v.magnitude));
 
                 int xPosition = currentX + (int)Math.Round(v.x * multiplier);
@@ -195,7 +197,8 @@ public class SpriteWork
                 {
                     break;
                 }
-                Vector2 v = new Vector2((float)((currentCell.XSize/2) * Math.Sin(currentAngle)), (float)((currentCell.YSize/2) * Math.Cos(currentAngle)));
+                double rad = currentAngle * Math.PI / 180;
+                Vector2 v = new Vector2((float)((currentCell.XSize/2) * Math.Sin(rad)), (float)((currentCell.YSize/2) * Math.Cos(rad)));
                 double multiplier = 1 + (((1/2 + j) * cell.XSize)/(v.magnitude));
 
                 int xPosition = currentX + (int)Math.Round(v.x * multiplier);
