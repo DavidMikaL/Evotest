@@ -87,21 +87,21 @@ public class ExtremityRootCell : RootCell
                 break;
             }
             if(Cells[2,i] == null)
+            {
+                topheight = i - 1;
+            
+                //chance to add new random cell at topheight + 1 (if topheight != thickness - 1)
+                if(topheight != thickness - 1 && Random.Range(0,99) == 1)
                 {
-                    topheight = i - 1;
-                
-                    //chance to add new random cell at topheight + 1 (if topheight != thickness - 1)
-                    if(topheight != thickness - 1 && Random.Range(0,99) == 1)
-                    {
-                        newCells[2,topheight] = RandomizedCreation.randomizedCell(this.XSize, parent);
-                    }
-                    //cahnce to disappear topheight(if j != -1)
-                    else if(i != -1 && Random.Range(0,99) == 1)
-                    {
-                        newCells[i,topheight] = null;
-                    }
-                    break;
+                    newCells[2,topheight + 1] = RandomizedCreation.randomizedCell(this.XSize, parent);
                 }
+                //cahnce to disappear topheight(if j != -1)
+                else if(topheight >= 0 && Random.Range(0,99) == 1)
+                {
+                    newCells[2,topheight] = null;
+                }
+                break;
+            }
             
             newCells[2,i] = Cells[2,i].evolvedCell(parent);
         }
