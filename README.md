@@ -1,17 +1,10 @@
-https://github.com/user-attachments/assets/3c7fe680-4b97-4ab5-a994-0d110865e0dc
+# Evotest
 
+Ein älteres Hobbyprojekt (Anfang 2025), das ich aufbereitet habe, um handgeschriebenen Code zu zeigen.
 
-Description:
-On button click "new sprite":
-- A sort of creature gets randomly created as a tree of cells.
-- A sprite is calculated to match the structures definition.
+[Video ansehen](showcase.mp4)
 
-On button click "evolve":
-- The most recently created cell tree structure gets altered 100 times, resembling a sort of mutation.
-- The sprite is adjusted accordingly.
+- „Add sprite“ erzeugt eine zufällige Kreatur als Baum aus Zellen und berechnet daraus ein Sprite.
+- „Evolve“ verändert den Baum 100-mal hintereinander, ähnlich einer Mutation.
 
-
-
-I wanted to experiment with a more intricate class structure and some complex recursion.
-A few pretty advanced mathematical concepts are also employed.
-Especially, while creating the texture for my sprites.
+Ausprobieren: In Unity 6000.5.4 `Assets/Scenes/SampleScene.unity` öffnen und Play drücken.
