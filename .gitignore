@@ -54,6 +54,9 @@ crashlytics-build.properties
 # --- Obsidian config ---
 .obsidian/
 
+# --- Private design notes (Obsidian vault) ---
+/proj-EvoVault/
+
 # --- OS ---
 .DS_Store
 Thumbs.db
