@@ -85,7 +85,7 @@ public class SpriteWork
     */
     public static ICollection<Spot> createSpotCore(CoreCell currentCell, int currentX, int currentY, float currentAngle)
     {
-        ICollection<Spot> spots = new List<Spot>
+        List<Spot> spots = new List<Spot>
         {
             new Spot(currentX, currentY, Color.blue)
         };
@@ -115,7 +115,7 @@ public class SpriteWork
                     //     break;
                     case CellType.ExtremityRoot:
                         ExtremityRootCell erCell = (ExtremityRootCell)cell;
-                        spots.Concat(createSpotExtremity(erCell, xPosition, yPosition, angle + erCell.Angle));
+                        spots.AddRange(createSpotExtremity(erCell, xPosition, yPosition, angle + erCell.Angle));
                         break;
                     case CellType.Eye:
                         spots.Add(new Spot(xPosition, yPosition, Color.green));
@@ -142,7 +142,7 @@ public class SpriteWork
     public static ICollection<Spot> createSpotExtremity(ExtremityRootCell currentCell, int currentX, int currentY, float currentAngle)
     {
         //Debug.Log("Also does");
-        ICollection<Spot> spots = new List<Spot>
+        List<Spot> spots = new List<Spot>
         {
             new Spot(currentX, currentY, Color.magenta)
         };
@@ -172,7 +172,7 @@ public class SpriteWork
                     //     break;
                     case CellType.ExtremityRoot:
                         ExtremityRootCell erCell = (ExtremityRootCell)cell;
-                        spots.Concat(createSpotExtremity(erCell, xPosition, yPosition, angle + erCell.Angle));
+                        spots.AddRange(createSpotExtremity(erCell, xPosition, yPosition, angle + erCell.Angle));
                         break;
                     case CellType.Eye:
                         spots.Add(new Spot(xPosition, yPosition, Color.green));
@@ -207,11 +207,11 @@ public class SpriteWork
                         break;
                     case CellType.Core:
                         CoreCell cCell = (CoreCell)cell;
-                        spots.Concat(createSpotCore(cCell, xPosition, yPosition, currentAngle));
+                        spots.AddRange(createSpotCore(cCell, xPosition, yPosition, currentAngle));
                         break;
                     case CellType.ExtremityRoot:
                         ExtremityRootCell erCell = (ExtremityRootCell)cell;
-                        spots.Concat(createSpotExtremity(erCell, xPosition, yPosition, currentAngle + erCell.Angle));
+                        spots.AddRange(createSpotExtremity(erCell, xPosition, yPosition, currentAngle + erCell.Angle));
                         break;
                     case CellType.Eye:
                         spots.Add(new Spot(xPosition, yPosition, Color.green));
